@@ -31,7 +31,7 @@ export default function LoginPage() {
     })
 
     if (error) {
-      setErrorMsg('Nomor WA/Email atau password salah.')
+      setErrorMsg(error.message)
       setLoading(false)
       return
     }
