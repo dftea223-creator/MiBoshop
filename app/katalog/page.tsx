@@ -42,11 +42,18 @@ export default function KatalogPage() {
   const subtotalProduk = itemDibeli.reduce((t, item) => t + item.harga * (keranjang[item.id] || 0), 0)
   const totalAkhir = subtotalProduk > 0 ? subtotalProduk + BIAYA_ANTAR : 0
 
-  const prosesStruk = () => {
+   const prosesStruk = async () => {
+    for (const item of itemDibeli) {
+      const qtyDipesan = keranjang[item.id] || 0
+      const stokBaru = Math.max(0, item.stok - qtyDipesan)
+      await supabase.from('products').update({ stok: stokBaru }).eq('id', item.id)
+    }
     setStrukData(buatDataStruk(itemDibeli, keranjang, profil, metodeBayar))
     setShowCheckout(false)
     setKeranjang({})
+    ambilData()
   }
+
 
   const handleLogout = async () => { await supabase.auth.signOut(); router.push('/login') }
 
