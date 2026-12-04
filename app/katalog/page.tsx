@@ -81,6 +81,11 @@ export default function KatalogPage() {
             return (
               <div key={item.id} className="bg-white p-3.5 rounded-2xl shadow-sm flex flex-col justify-between">
                 <div>
+                                    {item.foto_url ? (
+                    <img src={item.foto_url} alt={item.nama_produk} className="w-full h-28 object-cover rounded-xl mb-2" />
+                  ) : (
+                    <div className="w-full h-28 bg-gray-100 rounded-xl mb-2 flex items-center justify-center text-3xl">🐾</div>
+                  )}
                   <span className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{item.kategori}</span>
                   <h3 className="font-bold text-gray-800 text-sm mt-1.5 line-clamp-2">{item.nama_produk}</h3>
                   <p className="text-emerald-600 font-bold text-sm mt-1">Rp {item.harga.toLocaleString('id-ID')}</p>
