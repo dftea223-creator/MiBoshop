@@ -126,7 +126,6 @@ export default function KatalogPage() {
             <div className="space-y-2">
               {[
                 { label: 'COD (Bayar di Rumah)', desc: 'Bayar tunai saat diantar' },
-                { label: 'Transfer Bank (BCA / Mandiri)', desc: 'No. Rek: 1234567890 a.n. Admin PetMiboshop' },
                 { label: 'QRIS / E-Wallet (DANA / GoPay)', desc: 'Transfer ke 0822-2143-1938' },
               ].map((opsi) => (
                 <label key={opsi.label} onClick={() => setMetodeBayar(opsi.label)} className={`block p-3 rounded-2xl border-2 cursor-pointer ${metodeBayar === opsi.label ? 'border-emerald-600 bg-emerald-50' : 'border-gray-200'}`}>
